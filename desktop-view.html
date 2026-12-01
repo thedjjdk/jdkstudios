@@ -18,50 +18,10 @@
             width: 100vw;
             height: 100vh;
             overflow: hidden;
-            background-color: #09152e;
-            image-rendering: pixelated;
-        }
-
-        /* JDK Studios desktop wallpaper */
-        body {
-            background-image: linear-gradient(90deg, rgba(5,12,30,.18), transparent 52%), url('images/jdk-pixel-wallpaper.svg');
-            background-size: cover, cover;
-            background-position: center, center;
-            background-repeat: no-repeat;
-        }
-
-        body.classic-wallpaper {
-            background-color: var(--classic-background, #000040);
-            background-image: var(--classic-notes);
+            background-color: #000040; 
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 16 16"><rect x="4" y="10" width="4" height="3" fill="%23000066"/><rect x="7" y="3" width="1" height="7" fill="%23000066"/><rect x="8" y="3" width="3" height="1" fill="%23000066"/><rect x="10" y="4" width="1" height="2" fill="%23000066"/></svg>');
             background-size: 64px 64px;
-            background-position: top left;
-            background-repeat: repeat;
-        }
-
-        body:not(.classic-wallpaper) .desktop-icon span {
-            text-shadow: -1px -1px 0 #050914, 1px -1px 0 #050914, -1px 1px 0 #050914, 1px 1px 0 #050914, 0 2px 5px #050914;
-        }
-
-        body:not(.classic-wallpaper) .desktop-icon:hover span {
-            background: rgba(8, 29, 61, .72);
-        }
-
-        #wallpaperPicker {
-            flex: 1;
-            min-width: 0;
-            font: inherit;
-            font-size: 17px;
-            padding: 3px 5px;
-            background: white;
-            color: black;
-            border: 2px inset #c0c0c0;
-        }
-
-        @media (max-width: 767px) and (orientation: portrait) {
-            body:not(.classic-wallpaper) {
-                background-position: center, 70% center;
-                background-image: linear-gradient(90deg, rgba(5,12,30,.5), rgba(5,12,30,.12)), url('images/jdk-pixel-wallpaper.svg');
-            }
+            image-rendering: pixelated;
         }
 
         /* Desktop Container */
@@ -1135,7 +1095,7 @@
         </div>
     </div>
 
-    <div class="window" id="settingsWindow" style="top: 20%; left: 35%; width: 350px; height: 320px;">
+    <div class="window" id="settingsWindow" style="top: 25%; left: 35%; width: 350px; height: 250px;">
         <div class="window-header">
             <span>Control Panel</span>
             <button class="close-btn" onclick="closeWindow('settingsWindow')">X</button>
@@ -1147,13 +1107,6 @@
             <h3 style="margin: 0 0 15px 0; width: 100%; border-bottom: 1px solid #808080; padding-bottom: 5px; text-align: left;">Display Properties</h3>
             
             <div class="settings-row">
-                <label for="wallpaperPicker" style="font-weight: bold; font-size: 18px;">Wallpaper</label>
-                <select id="wallpaperPicker">
-                    <option value="studio">Pixel Art - JDK Studios</option>
-                    <option value="classic">Classic Musical Notes</option>
-                </select>
-            </div>
-            <div class="settings-row">
                 <input type="color" id="bgColorPicker" value="#000040">
                 <span style="font-weight: bold; font-size: 18px;">Background Color</span>
             </div>
@@ -1163,7 +1116,7 @@
                 <span style="font-weight: bold; font-size: 18px;">Note Pattern Color</span>
             </div>
             
-            <p style="margin-top: 10px; font-size: 14px; color: #555;">Select a wallpaper above. Color controls switch to the classic musical-note theme. Your display preferences are saved on this device.</p>
+            <p style="margin-top: 10px; font-size: 14px; color: #555;">Click the squares to open your system's native color picker and set precise Hex or RGB values.</p>
         </div>
     </div>
 
@@ -1482,41 +1435,15 @@
             }
         }
 
-        // --- Wallpaper and color picker settings ---
-        const wallpaperPicker = document.getElementById('wallpaperPicker');
-        const bgColorPicker = document.getElementById('bgColorPicker');
-        const noteColorPicker = document.getElementById('noteColorPicker');
-
-        function updateDesktopWallpaper(save = true) {
-            const classic = wallpaperPicker.value === 'classic';
-            document.body.classList.toggle('classic-wallpaper', classic);
-            document.body.style.setProperty('--classic-background', bgColorPicker.value);
-            const noteSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 16 16"><g fill="' + noteColorPicker.value + '"><rect x="4" y="10" width="4" height="3"/><rect x="7" y="3" width="1" height="7"/><rect x="8" y="3" width="3" height="1"/><rect x="10" y="4" width="1" height="2"/></g></svg>';
-            document.body.style.setProperty('--classic-notes', 'url("data:image/svg+xml,' + encodeURIComponent(noteSvg) + '")');
-            if (save) {
-                try {
-                    localStorage.setItem('jdkDesktopDisplayV1', JSON.stringify({
-                        wallpaper: wallpaperPicker.value,
-                        background: bgColorPicker.value,
-                        notes: noteColorPicker.value
-                    }));
-                } catch (e) { /* storage may be unavailable in private browsing */ }
-            }
-        }
-        try {
-            const savedDisplay = JSON.parse(localStorage.getItem('jdkDesktopDisplayV1') || '{}');
-            if (['studio', 'classic'].includes(savedDisplay.wallpaper)) wallpaperPicker.value = savedDisplay.wallpaper;
-            if (/^#[0-9a-f]{6}$/i.test(savedDisplay.background || '')) bgColorPicker.value = savedDisplay.background;
-            if (/^#[0-9a-f]{6}$/i.test(savedDisplay.notes || '')) noteColorPicker.value = savedDisplay.notes;
-        } catch (e) { /* use defaults if stored settings cannot be read */ }
-        wallpaperPicker.addEventListener('change', () => updateDesktopWallpaper());
-        [bgColorPicker, noteColorPicker].forEach(picker => {
-            picker.addEventListener('input', () => {
-                wallpaperPicker.value = 'classic';
-                updateDesktopWallpaper();
-            });
+        // --- Color Picker Settings Logic ---
+        document.getElementById('bgColorPicker').addEventListener('input', function(e) {
+            document.body.style.backgroundColor = e.target.value;
         });
-        updateDesktopWallpaper(false);
+
+        document.getElementById('noteColorPicker').addEventListener('input', function(e) {
+            let encodedColor = e.target.value.replace('#', '%23');
+            document.body.style.backgroundImage = `url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 16 16"><rect x="4" y="10" width="4" height="3" fill="${encodedColor}"/><rect x="7" y="3" width="1" height="7" fill="${encodedColor}"/><rect x="8" y="3" width="3" height="1" fill="${encodedColor}"/><rect x="10" y="4" width="1" height="2" fill="${encodedColor}"/></svg>')`;
+        });
 
         // --- Selection Handlers ---
         function selectDesktopIcon(element) {
