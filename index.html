@@ -132,7 +132,7 @@
     font-size: clamp(5rem, 14vw, 13rem);
     line-height: 0.88; letter-spacing: 0.01em; color: var(--white);
   }
-  .hero-title span { display: block; -webkit-text-stroke: 0.005em var(--blue); color: transparent; }
+  .hero-wordmark { display: block; width: 2.58em; max-width: 100%; height: 0.88em; color: var(--blue); }
   .hero-sub {
     font-family: 'Cormorant Garamond', serif; font-style: italic;
     font-size: clamp(1rem, 2vw, 1.35rem); color: var(--ash);
@@ -455,7 +455,22 @@
     <p class="hero-eyebrow">Sound · Vision · Engineering</p>
     <h1 class="hero-title">
       JDK<br>
-      <span>Studios</span>
+      <svg class="hero-wordmark" viewBox="0 -40 2578 800" preserveAspectRatio="xMinYMid meet" role="img" aria-labelledby="hero-wordmark-title">
+        <title id="hero-wordmark-title">Studios</title>
+        <defs>
+          <path id="hero-wordmark-contours" d="M22 544V504H126V552Q126 620 183 620Q211 620 225.5 603.5Q240 587 240 550Q240 506 220.0 472.5Q200 439 146 392Q78 332 51.0 283.5Q24 235 24 174Q24 91 66.0 45.5Q108 0 188 0Q267 0 307.5 45.5Q348 91 348 176V205H244V169Q244 133 230.0 116.5Q216 100 189 100Q134 100 134 167Q134 205 154.5 238.0Q175 271 229 318Q298 378 324.0 427.0Q350 476 350 542Q350 628 307.5 674.0Q265 720 184 720Q104 720 63.0 674.5Q22 629 22 544ZM509 110H394V10H734V110H619V710H509ZM793 544V10H903V552Q903 588 917.5 604.0Q932 620 959 620Q986 620 1000.5 604.0Q1015 588 1015 552V10H1121V544Q1121 629 1079.0 674.5Q1037 720 957 720Q877 720 835.0 674.5Q793 629 793 544ZM1209 10H1377Q1459 10 1500.0 54.0Q1541 98 1541 183V537Q1541 622 1500.0 666.0Q1459 710 1377 710H1209ZM1375 610Q1402 610 1416.5 594.0Q1431 578 1431 542V178Q1431 142 1416.5 126.0Q1402 110 1375 110H1319V610ZM1819 544V176Q1819 92 1862.0 46.0Q1905 0 1986 0Q2067 0 2110.0 46.0Q2153 92 2153 176V544Q2153 628 2110.0 674.0Q2067 720 1986 720Q1905 720 1862.0 674.0Q1819 628 1819 544ZM2043 551V169Q2043 100 1986 100Q1929 100 1929 169V551Q1929 620 1986 620Q2043 620 2043 551ZM2218 544V504H2322V552Q2322 620 2379 620Q2407 620 2421.5 603.5Q2436 587 2436 550Q2436 506 2416.0 472.5Q2396 439 2342 392Q2274 332 2247.0 283.5Q2220 235 2220 174Q2220 91 2262.0 45.5Q2304 0 2384 0Q2463 0 2503.5 45.5Q2544 91 2544 176V205H2440V169Q2440 133 2426.0 116.5Q2412 100 2385 100Q2330 100 2330 167Q2330 205 2350.5 238.0Q2371 271 2425 318Q2494 378 2520.0 427.0Q2546 476 2546 542Q2546 628 2503.5 674.0Q2461 720 2380 720Q2300 720 2259.0 674.5Q2218 629 2218 544Z"/>
+          <mask id="hero-wordmark-mask" maskUnits="userSpaceOnUse" x="0" y="-40" width="2578" height="800">
+            <!-- Two outside lines and one center line share each glyph contour. -->
+            <g fill="none" stroke-linejoin="round">
+              <use href="#hero-wordmark-contours" stroke="white" stroke-width="34"/>
+              <use href="#hero-wordmark-contours" stroke="black" stroke-width="24"/>
+              <use href="#hero-wordmark-contours" stroke="white" stroke-width="5"/>
+            </g>
+          </mask>
+        </defs>
+        <rect x="0" y="-40" width="2578" height="800" fill="currentColor" mask="url(#hero-wordmark-mask)"/>
+        <path d="M1625 10H1735V710H1625Z" fill="none" stroke="currentColor" stroke-width="5"/>
+      </svg>
     </h1>
     <p class="hero-sub">Live sound. Studio engineering. Photography. Visual design. One operator, four disciplines, zero compromise.</p>
     <div class="hero-ctas">
